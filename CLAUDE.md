@@ -1,3 +1,30 @@
+<!-- CUSTOM: asap-ai-agent fork override layer — keep this block contiguous & minimal (rationale: docs/decisions/0001) -->
+# asap-ai-agent — a LibreChat fork
+
+**This repo is our product, built as a fork of LibreChat** (pinned at tag `v0.8.6`, `upstream` remote; our work is a rebasable commit series on branch `custom/main`). Everything **below this banner is LibreChat's own guidance** — it stays authoritative for architecture, code style, and testing.
+
+### Fork rule #1 — minimize merge surface (we rebase onto new upstream tags)
+
+1. **Real logic goes in `custom/`** (never conflicts on rebase). See [`custom/README.md`](./custom/README.md).
+2. **Touch upstream files with a thin hook-point only** — ideally one import + one call into `custom/`. This mirrors upstream's own rule ("keep `/api` to thin wrappers calling into `/packages/api`").
+3. **Mark every upstream edit** `// CUSTOM: <why>` (JSX `{/* CUSTOM */}`, YAML/sh `# CUSTOM`) so it's greppable.
+4. **Never reformat upstream files** — it turns a 1-line change into a whole-file conflict. (Our prettier hook formats only our own files under `custom/ specs/ docs/ .claude/`.)
+5. **Prefer config over code** — `librechat.yaml`, `.env`, custom endpoints, MCP, `docker-compose.override.yml` cost zero rebase.
+
+Touched upstream files are auto-inventoried in [`OVERRIDES.md`](./OVERRIDES.md) by a hook. Keep that list short.
+
+### Workflow — guided plan → implement → verify
+
+Spec in [`specs/`](./specs/README.md) → plan & locate the hook-point → implement (logic in `custom/`) → verify (`npm run lint` + `npm run test:*`). The `/override` command walks this. Rationale: [`docs/decisions/0001`](./docs/decisions/0001-fork-and-override-strategy.md). Setup & the rebase-forward upgrade flow: [`docs/DEVELOPMENT.md`](./docs/DEVELOPMENT.md).
+
+### Readability
+
+The **Code Style** section below (upstream's) is our standard — follow it as written. Fork-specific additions: match the *surrounding file's* style when editing an upstream file, and let the formatter own whitespace (don't hand-fight it).
+
+<!-- END CUSTOM -->
+
+---
+
 # LibreChat
 
 ## Project Overview
